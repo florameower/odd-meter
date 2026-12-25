@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odd Meter: a rally game and a prog album for Game Boy Advance</title>
+<meta name="description" content="Drive six rally stages from the cockpit and finish your mother's lost prog album. Plays in your browser with a controller, or download the Game Boy Advance ROM.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Odd Meter">
+<meta property="og:description" content="A cockpit rally and a prog album, on a Game Boy Advance. Play it in your browser. Filed by Murder, Incorporated.">
+<meta property="og:url" content="https://florameower.github.io/odd-meter/">
+<meta property="og:image" content="https://florameower.github.io/odd-meter/img/card.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red rally car on an autumn forest road, stamped by Murder, Incorporated">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/rosette.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400..800;1,400..600&family=Cutive+Mono&family=Stint+Ultra+Expanded&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="deed">
+  <header>
+    <p class="firm">Murder, Incorporated <span>Brooklyn, New York. Chartered 1944.</span></p>
+    <h1>Odd Meter</h1>
+    <p class="grant">This certifies that the bearer may drive one red rally car, over six stages, in whatever time signature the road requires.</p>
+  </header>
+
+  <section class="exhibit" aria-label="Play Odd Meter">
+    <div id="screen">
+      <div id="game"></div>
+      <button id="play" type="button"><span>Play Odd Meter</span></button>
+    </div>
+    <svg id="seal" viewBox="0 0 200 200" role="img" aria-label="Stamp: Murder, Incorporated, Brooklyn 1944. Filed, certified copy.">
+      <defs><path id="up" d="M100 100m-76 0a76 76 0 1 1 152 0"/><path id="dn" d="M100 100m-87 0a87 87 0 0 0 174 0"/></defs>
+      <circle cx="100" cy="100" r="95"/><circle cx="100" cy="100" r="60" class="thin"/>
+      <text class="rim"><textPath href="#up" startOffset="50%">Murder, Incorporated</textPath></text>
+      <text class="rim"><textPath href="#dn" startOffset="50%">Brooklyn 1944</textPath></text>
+      <text x="100" y="104" class="filed">Filed</text><text x="100" y="124" class="copy">certified copy</text>
+    </svg>
+    <p id="status" role="status">Loads 22 MB. Your career saves in this browser.</p>
+    <p class="actions"><a class="get" href="odd-meter.zip" download>Download the game (22 MB)</a> <button id="full" type="button" hidden>Full screen</button> <button id="pic" type="button" hidden>Save a picture</button> <button id="clip" type="button" hidden>Record a clip</button></p>
+    <p class="small">The download is a Game Boy Advance ROM. Unzip it and open it in an emulator such as <a href="https://mgba.io">mGBA</a>.</p>
+  </section>
+
+  <section class="controls">
+    <h2>Controls</h2>
+    <p id="pad" role="status">Plug in a controller and press any button.</p>
+    <table>
+      <thead><tr><th scope="col">Action</th><th scope="col">Controller</th><th scope="col">Keyboard</th></tr></thead>
+      <tbody>
+        <tr data-k="steer"><th scope="row">Steer</th><td>Left stick or D-pad</td><td>Left and Right arrows</td></tr>
+        <tr data-k="8"><th scope="row">Accelerate, confirm</th><td>Right trigger or A</td><td>X</td></tr>
+        <tr data-k="0"><th scope="row">Brake, reverse, back</th><td>Left trigger, B or X</td><td>Z</td></tr>
+        <tr data-k="hand"><th scope="row">Handbrake</th><td>Either bumper</td><td>Q or E</td></tr>
+        <tr data-k="2"><th scope="row">Autopilot</th><td>View / Share</td><td>V</td></tr>
+        <tr data-k="3"><th scope="row">Pause</th><td>Menu / Options</td><td>Enter</td></tr>
+      </tbody>
+    </table>
+    <p class="small">On a phone, touch buttons appear over the game. New drivers: choose the Story pace, and lift before the corner.</p>
+    <p class="small">After a run you can watch the replay. Press Pause there for a free camera, then save a picture or a clip to share. Your best run without autopilot comes back as a ghost to race in Single stage.</p>
+  </section>
+
+  <section class="story">
+    <h2>The matter of the tape</h2>
+    <p>Rowan Vale inherits a rally car, a box of parking fines and a cassette that will not come out of the dashboard. On it is an unfinished album by Rowan's mother, Odile, who played bass in a band called Halflight and drove faster than anyone paid her to.</p>
+    <p>She hid a reel at each of six rally stages. Her old drummer, Moss, sits beside you and calls the corners. You count, or you crash.</p>
+  </section>
+
+  <section class="film" aria-label="Replays">
+    <img src="img/replay-forest.png" width="480" height="240" loading="lazy" alt="Replay: the red car sliding through an autumn forest corner"><img src="img/replay-rain.png" width="480" height="240" loading="lazy" alt="Replay: the red car on a wet mountain road in the rain">
+  </section>
+
+  <section class="stages">
+    <h2>Schedule of stages</h2>
+    <ol>
+      <li><img src="img/forest.png" width="480" height="320" loading="lazy" alt="Autumn forest road seen over the steering wheel"><b>Count-In</b><span>Gravel in Finland, in 7/8</span></li>
+      <li><img src="img/desert.png" width="480" height="320" loading="lazy" alt="Orange desert track under a violet sky"><b>Salt &amp; Static</b><span>Sand in Morocco, in 5/4</span></li>
+      <li><img src="img/rain.png" width="480" height="320" loading="lazy" alt="Wet road with raindrops and a wiper on the windscreen"><b>Rain Delay</b><span>Mud in Wales, in 11/8</span></li>
+      <li><img src="img/snow.png" width="480" height="320" loading="lazy" alt="Snowy mountain pass at dawn"><b>Parallax</b><span>Snow in France, in 9/8 and 17</span></li>
+      <li><img src="img/night.png" width="480" height="320" loading="lazy" alt="Headlights on a dark tarmac road"><b>Night Shift</b><span>Tarmac in Italy, in 13/16</span></li>
+      <li><img src="img/island.png" width="480" height="320" loading="lazy" alt="Volcanic island road at sunset"><b>The Odd Meter</b><span>Ash in the Canaries, in 7/8 and 15/16</span></li>
+    </ol>
+    <p>The soundtrack is eight original pieces, nearly eleven minutes in all. To hear it without driving, choose Tape deck from the menu.</p>
+  </section>
+
+  <footer>
+    <p>Murder, Incorporated has never hurt anyone. Its only crime is filing. It is the firm at the centre of <a href="https://emeraldconspiracy.wordpress.com">The Emerald Conspiracy</a>, a thriller fought entirely in paper. <a href="https://emeraldconspiracy.wordpress.com/book-1/">Read Book 1 free</a>.</p>
+    <p class="small">All persons, firms and rallies here are fictional. Game Boy Advance is a trademark of Nintendo, which has no connection with this game. The browser version runs on <a href="https://emulatorjs.org">EmulatorJS</a> with the mGBA core.</p>
+  </footer>
+</main>
+<script src="play.js"></script>
+</body>
+</html>
