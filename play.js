@@ -14,12 +14,22 @@ $('#play').onclick=()=>{
   Object.assign(p,{0:key('z'),2:key('v'),3:key('enter'),4:key('up arrow'),5:key('down arrow'),6:key('left arrow'),7:key('right arrow'),8:key('x'),10:key('q'),11:key('e')});
   Object.assign(window,{EJS_player:'#game',EJS_core:'mgba',EJS_gameUrl:'odd-meter.zip',EJS_gameName:'odd-meter',EJS_gameID:19440214,EJS_pathtodata:CDN,
     EJS_startOnLoaded:true,EJS_color:'#543aa0',EJS_backgroundColor:'#12241d',EJS_volume:.8,EJS_defaultControls:{0:p,1:{},2:{},3:{}},
-    EJS_onGameStart(){ running=true; for(const b of ['#full','#pic','#clip'])$(b).hidden=b==='#clip'&&!window.MediaRecorder; say('Running. Your career saves in this browser.'); $('#game').scrollIntoView({block:'center'}); setInterval(keep,5000); }});
+    EJS_onGameStart(){ running=true; pace(); for(const b of ['#full','#pic','#clip'])$(b).hidden=b==='#clip'&&!window.MediaRecorder; say('Running. Your career saves in this browser.'); $('#game').scrollIntoView({block:'center'}); setInterval(keep,5000); }});
   const s=document.createElement('script'); s.src=CDN+'loader.js';
   s.onload=()=>{ $('#play').remove(); (function hook(){ window.EJS_emulator?EJS_emulator.on('saveDatabaseLoaded',FS=>{try{restore(FS)}catch(e){}}):setTimeout(hook,10); })(); };
   s.onerror=()=>{ $('#play').disabled=false; $('#play span').textContent='Try again'; say('The emulator did not load. Check your connection, or an ad blocker, then try again. The download below works without it.'); s.remove(); };
   document.body.append(s);
 };
+// Following the screen's refresh is smoothest, but ties game speed to it. If the speed is wrong for about 4 s, keep time by the clock instead.
+function pace(){
+  let last=null,t0=0,off=0; const reset=()=>{last=null;off=0};
+  addEventListener('visibilitychange',reset);
+  const id=setInterval(()=>{ try{
+    const g=EJS_emulator.gameManager,n=g.getFrameNum(),t=performance.now(),fps=last===null?60:(n-last)*1000/(t-t0); last=n; t0=t;
+    if(document.hidden||EJS_emulator.paused||fps<3)return reset();
+    off=fps<54||fps>66?off+1:0; if(off>1){ g.setVSync(0); clearInterval(id); }
+  }catch(e){} },2000);
+}
 // The cartridge save (32 KB) is kept by this page and put back before the game boots.
 const SLOT='odd-meter.save', SRM='/data/saves/mGBA/odd-meter.srm';
 function keep(){
